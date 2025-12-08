@@ -1,4 +1,4 @@
-import { responsiveScreenHeight, responsiveScreenWidth } from "react-native-responsive-dimensions";
+import { responsiveScreenHeight, responsiveScreenWidth } from 'react-native-responsive-dimensions';
 
 export function vw(percentage: number): number {
   return responsiveScreenWidth(percentage);

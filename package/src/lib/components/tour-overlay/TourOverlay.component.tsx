@@ -1,36 +1,29 @@
 import {
-  type FlipOptions,
-  type Middleware,
-  type ShiftOptions,
-  type UseFloatingOptions,
   arrow,
   flip,
+  type FlipOptions,
+  type Middleware,
   offset,
   shift,
+  type ShiftOptions,
   useFloating,
-} from "@floating-ui/react-native";
+  type UseFloatingOptions,
+} from '@floating-ui/react-native';
 import {
   type ComponentType,
-  type RefObject,
   forwardRef,
+  type RefObject,
   useCallback,
   useContext,
   useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
-} from "react";
-import {
-  Animated,
-  type ColorValue,
-  type LayoutRectangle,
-  Modal,
-  Platform,
-  View,
-} from "react-native";
-import { Defs, Mask, Rect, Svg } from "react-native-svg";
+} from 'react';
+import { Animated, type ColorValue, type LayoutRectangle, Modal, Platform, View } from 'react-native';
+import { Defs, Mask, Rect, Svg } from 'react-native-svg';
 
-import { vh, vw } from "../../../helpers/responsive";
+import { vh, vw } from '../../../helpers/responsive';
 import {
   type BackdropPressBehavior,
   type Motion,
@@ -40,14 +33,14 @@ import {
   SpotlightTourContext,
   type TooltipProps,
   type TourStep,
-} from "../../SpotlightTour.context";
+} from '../../SpotlightTour.context';
 
-import { Css, DEFAULT_ARROW, arrowCss } from "./TourOverlay.styles";
-import { CircleShape } from "./shapes/CircleShape.component";
-import { RectShape } from "./shapes/RectShape.component";
+import { arrowCss, Css, DEFAULT_ARROW } from './TourOverlay.styles';
+import { CircleShape } from './shapes/CircleShape.component';
+import { RectShape } from './shapes/RectShape.component';
 
-import type { Optional, ToOptional } from "../../../helpers/common";
-import type { ShapeProps } from "../../../helpers/shape";
+import type { Optional, ToOptional } from '../../../helpers/common';
+import type { ShapeProps } from '../../../helpers/shape';
 
 export interface TourOverlayRef {
   hideTooltip: () => Promise<Animated.EndResult>;
@@ -107,13 +100,13 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
     const options = tourStep.shape ?? shape;
     const padding = 16;
 
-    return typeof options !== "string"
-      ? { padding, type: "circle", ...options }
+    return typeof options !== 'string'
+      ? { padding, type: 'circle', ...options }
       : { padding, type: options };
   }, [tourStep, shape]);
 
   const useNativeDriver = useMemo(() => {
-    const driverConfig: OSConfig<boolean> = typeof nativeDriver === "boolean"
+    const driverConfig: OSConfig<boolean> = typeof nativeDriver === 'boolean'
       ? { android: nativeDriver, ios: nativeDriver, web: nativeDriver }
       : nativeDriver;
 
@@ -127,8 +120,10 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
 
   const ShapeMask = useMemo(<P extends ShapeProps>(): ComponentType<P> => {
     switch (shapeOptions.type) {
-      case "circle": return CircleShape;
-      case "rectangle": return RectShape;
+      case 'circle':
+        return CircleShape;
+      case 'rectangle':
+        return RectShape;
     }
   }, [shapeOptions]);
 
@@ -137,14 +132,14 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
 
     if (handler !== undefined && current !== undefined) {
       switch (handler) {
-        case "continue":
+        case 'continue':
           return next();
 
-        case "stop":
+        case 'stop':
           return stop();
 
         default:
-          return handler({ current, goTo, next, pause, previous, resume, start, status: "running", stop });
+          return handler({ current, goTo, next, pause, previous, resume, start, status: 'running', stop });
       }
     }
   }, [tourStep, onBackdropPress, current, goTo, next, previous, start, stop, pause, resume]);
@@ -184,7 +179,7 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
     <Modal
       animationType="fade"
       presentationStyle="overFullScreen"
-      supportedOrientations={["portrait", "landscape", "landscape-left", "landscape-right", "portrait-upside-down"]}
+      supportedOrientations={['portrait', 'landscape', 'landscape-left', 'landscape-right', 'portrait-upside-down']}
       transparent={true}
       visible={current !== undefined}
     >
@@ -241,7 +236,7 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
                 style={[
                   Css.tooltipArrow,
                   arrowCss({
-                    arrow: typeof floating.arrow !== "boolean"
+                    arrow: typeof floating.arrow !== 'boolean'
                       ? floating.arrow
                       : undefined,
                     data: middlewareData.arrow,
@@ -259,10 +254,10 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
 });
 
 function makeFloatingOptions(arrowRef: RefObject<null | View>, props: Optional<TooltipProps>): UseFloatingOptions {
-  const arrowOption = typeof props?.arrow === "boolean"
+  const arrowOption = typeof props?.arrow === 'boolean'
     ? DEFAULT_ARROW
     : props?.arrow;
-  const { size } = typeof arrowOption === "number"
+  const { size } = typeof arrowOption === 'number'
     ? { ...DEFAULT_ARROW, size: arrowOption }
     : { ...DEFAULT_ARROW, ...arrowOption };
   const baseOffset = props?.offset || 4;

@@ -1,13 +1,6 @@
-import {
-  forwardRef,
-  useCallback,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react';
 
-import { type ChildFn, isChildFunction } from "../helpers/common";
+import { type ChildFn, isChildFunction } from '../helpers/common';
 
 import {
   type BackdropPressBehavior,
@@ -23,10 +16,10 @@ import {
   type TourStatus,
   type TourStep,
   ZERO_SPOT,
-} from "./SpotlightTour.context";
-import { TourOverlay, type TourOverlayRef } from "./components/tour-overlay/TourOverlay.component";
+} from './SpotlightTour.context';
+import { TourOverlay, type TourOverlayRef } from './components/tour-overlay/TourOverlay.component';
 
-import type { ColorValue, LayoutRectangle } from "react-native";
+import type { ColorValue, LayoutRectangle } from 'react-native';
 
 export interface SpotlightTourProviderProps extends TooltipProps {
   /**
@@ -117,17 +110,17 @@ export const SpotlightTourProvider = forwardRef<SpotlightTour, SpotlightTourProv
     arrow,
     children,
     flip,
-    motion = "bounce",
+    motion = 'bounce',
     nativeDriver = true,
     offset,
     onBackdropPress,
     onPause,
     onResume,
     onStop,
-    overlayColor = "black",
+    overlayColor = 'black',
     overlayOpacity = 0.45,
     placement,
-    shape = "circle",
+    shape = 'circle',
     shift,
     steps,
   } = props;
@@ -143,11 +136,11 @@ export const SpotlightTourProvider = forwardRef<SpotlightTour, SpotlightTourProv
   const status = useMemo((): TourStatus => {
     if (current === undefined) {
       return pausedAt !== undefined
-        ? "paused"
-        : "idle";
+        ? 'paused'
+        : 'idle';
     }
 
-    return "running";
+    return 'running';
   }, [current, pausedAt]);
 
   const currentStep = useMemo((): TourStep => {

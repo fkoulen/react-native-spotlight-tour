@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 /**
  * Like the built-in {@link Omit}, but constraints the target to extend from a
@@ -35,7 +35,7 @@ export type ChildFn<T> = (value: T) => ReactNode;
  * @returns true if the children is a function, false otherwise
  */
 export function isChildFunction<T>(children: ChildFn<T> | ReactNode): children is ChildFn<T> {
-  return typeof children === "function";
+  return typeof children === 'function';
 }
 
 /**
@@ -48,9 +48,9 @@ export function isChildFunction<T>(children: ChildFn<T> | ReactNode): children i
 export function isPromise<T>(value?: unknown): value is Promise<T> {
   const maybePromise = value as Promise<T>;
 
-  return typeof value === "object"
+  return typeof value === 'object'
     && value !== null
-    && typeof maybePromise.then === "function"
-    && typeof maybePromise.catch === "function"
-    && typeof maybePromise.finally === "function";
+    && typeof maybePromise.then === 'function'
+    && typeof maybePromise.catch === 'function'
+    && typeof maybePromise.finally === 'function';
 }

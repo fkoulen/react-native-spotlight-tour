@@ -1,7 +1,7 @@
-import { type ReactElement, createContext, useContext } from "react";
+import { createContext, type ReactElement, useContext } from 'react';
 
-import type { FlipOptions, Placement, ShiftOptions } from "@floating-ui/react-native";
-import type { ColorValue, LayoutRectangle } from "react-native";
+import type { FlipOptions, Placement, ShiftOptions } from '@floating-ui/react-native';
+import type { ColorValue, LayoutRectangle } from 'react-native';
 
 /**
  * Possible status for the tour:
@@ -9,7 +9,7 @@ import type { ColorValue, LayoutRectangle } from "react-native";
  * - `running`
  * - `paused`
  */
-export type TourStatus = "idle" | "paused" | "running";
+export type TourStatus = 'idle' | 'paused' | 'running';
 
 /**
  * Possible motion effect for the tour spotlight:
@@ -17,14 +17,14 @@ export type TourStatus = "idle" | "paused" | "running";
  * - `slide`
  * - `fade`
  */
-export type Motion = "bounce" | "fade" | "slide";
+export type Motion = 'bounce' | 'fade' | 'slide';
 
 /**
  * Possible shape for the tour spotlight:
  * - `circle`
  * - `rectangle`
  */
-export type Shape = "circle" | "rectangle";
+export type Shape = 'circle' | 'rectangle';
 
 export interface ShapeOptions {
   /**
@@ -102,8 +102,8 @@ export interface OSConfig<T> {
 }
 
 export type BackdropPressBehavior =
-  | "continue"
-  | "stop"
+  | 'continue'
+  | 'stop'
   | ((options: SpotlightTour) => void);
 
 export interface TourState {
@@ -297,7 +297,7 @@ export const SpotlightTourContext = createContext<SpotlightTourCtx>({
   resume: () => undefined,
   spot: ZERO_SPOT,
   start: () => undefined,
-  status: "idle",
+  status: 'idle',
   steps: [],
   stop: () => undefined,
 });

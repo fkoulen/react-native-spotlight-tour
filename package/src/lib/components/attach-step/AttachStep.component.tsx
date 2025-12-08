@@ -1,16 +1,16 @@
 import {
+  cloneElement,
   type ReactElement,
   type ReactNode,
   type RefObject,
-  cloneElement,
   useCallback,
   useContext,
   useEffect,
   useRef,
-} from "react";
-import { type LayoutChangeEvent, type StyleProp, View, type ViewStyle } from "react-native";
+} from 'react';
+import { type LayoutChangeEvent, type StyleProp, View, type ViewStyle } from 'react-native';
 
-import { SpotlightTourContext } from "../../SpotlightTour.context";
+import { SpotlightTourContext } from '../../SpotlightTour.context';
 
 export interface ChildProps {
   /**
@@ -73,7 +73,7 @@ export function AttachStep({ children, fill = false, index, style }: AttachStepP
   const ref = useRef<View>(null);
 
   const updateSpot = useCallback((): void => {
-    const indexes = typeof index === "number" ? [index] : index;
+    const indexes = typeof index === 'number' ? [index] : index;
 
     if (current !== undefined && indexes.includes(current)) {
       ref.current?.measureInWindow((x, y, width, height) => {
@@ -95,7 +95,7 @@ export function AttachStep({ children, fill = false, index, style }: AttachStepP
     <View
       testID="attach-wrapper-view"
       ref={ref}
-      style={[{ alignSelf: fill ? "stretch" : "flex-start" }, style]}
+      style={[{ alignSelf: fill ? 'stretch' : 'flex-start' }, style]}
       collapsable={false}
       focusable={false}
       onLayout={onLayout}

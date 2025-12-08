@@ -1,9 +1,10 @@
-export type { ChildFn, OmitR, Optional, ToOptional } from "./helpers/common";
-export type { AttachStepProps, ChildProps } from "./lib/components/attach-step/AttachStep.component";
-export { AttachStep } from "./lib/components/attach-step/AttachStep.component";
-export type { TourBoxProps } from "./lib/components/tour-box/TourBox.component";
-export { TourBox } from "./lib/components/tour-box/TourBox.component";
-export type { BackdropPressBehavior,
+export type { ChildFn, OmitR, Optional, ToOptional } from './helpers/common';
+export type { AttachStepProps, ChildProps } from './lib/components/attach-step/AttachStep.component';
+export { AttachStep } from './lib/components/attach-step/AttachStep.component';
+export type { TourBoxProps } from './lib/components/tour-box/TourBox.component';
+export { TourBox } from './lib/components/tour-box/TourBox.component';
+export type {
+  BackdropPressBehavior,
   Motion,
   OSConfig,
   RenderProps,
@@ -14,10 +15,10 @@ export type { BackdropPressBehavior,
   TooltipProps,
   TourStatus,
   TourStep,
-} from "./lib/SpotlightTour.context";
-export { useSpotlightTour } from "./lib/SpotlightTour.context";
-export type { SpotlightTourProviderProps } from "./lib/SpotlightTour.provider";
-export { SpotlightTourProvider } from "./lib/SpotlightTour.provider";
+} from './lib/SpotlightTour.context';
+export { useSpotlightTour } from './lib/SpotlightTour.context';
+export type { SpotlightTourProviderProps } from './lib/SpotlightTour.provider';
+export { SpotlightTourProvider } from './lib/SpotlightTour.provider';
 export {
   autoPlacement,
   arrow,
@@ -26,4 +27,4 @@ export {
   flip,
   offset,
   shift,
-} from "@floating-ui/react-native";
+} from '@floating-ui/react-native';

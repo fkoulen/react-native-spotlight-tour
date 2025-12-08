@@ -1,9 +1,9 @@
-import { type ReactElement, type ReactNode, useCallback } from "react";
-import { type StyleProp, Text, type TextStyle, TouchableOpacity, View, type ViewStyle } from "react-native";
+import { type ReactElement, type ReactNode, useCallback } from 'react';
+import { type StyleProp, Text, type TextStyle, TouchableOpacity, View, type ViewStyle } from 'react-native';
 
-import { Css } from "./TourBox.styles";
+import { Css } from './TourBox.styles';
 
-import type { RenderProps } from "../../SpotlightTour.context";
+import type { RenderProps } from '../../SpotlightTour.context';
 
 export interface TourBoxProps extends RenderProps {
   /**
@@ -87,7 +87,7 @@ export interface TourBoxProps extends RenderProps {
 export function TourBox(props: TourBoxProps): ReactElement {
   const {
     backStyle,
-    backText = "Back",
+    backText = 'Back',
     children,
     hideBack,
     hideNext,
@@ -95,13 +95,13 @@ export function TourBox(props: TourBoxProps): ReactElement {
     isLast,
     next,
     nextStyle,
-    nextText = "Next",
+    nextText = 'Next',
     onBack,
     onNext,
     onPause,
     pause,
     pauseStyle,
-    pauseText = "Pause",
+    pauseText = 'Pause',
     previous,
     showPause,
     stop,

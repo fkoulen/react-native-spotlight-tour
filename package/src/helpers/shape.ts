@@ -1,6 +1,6 @@
-import { Animated, type LayoutRectangle, type MeasureInWindowOnSuccessCallback } from "react-native";
+import { Animated, type LayoutRectangle, type MeasureInWindowOnSuccessCallback } from 'react-native';
 
-import type { Motion } from "../lib/SpotlightTour.context";
+import type { Motion } from '../lib/SpotlightTour.context';
 
 interface RefNode {
   measure: (callback: MeasureInWindowOnSuccessCallback) => void;
@@ -51,7 +51,7 @@ export function transitionOf(options: TransitionOptions): Animated.CompositeAnim
   } = options;
 
   switch (motion) {
-    case "bounce":
+    case 'bounce':
       opacity.setValue(1);
 
       return Animated.parallel([
@@ -75,7 +75,7 @@ export function transitionOf(options: TransitionOptions): Animated.CompositeAnim
         }),
       ]);
 
-    case "fade":
+    case 'fade':
       return Animated.sequence([
         Animated.timing(opacity, {
           duration: 400,
@@ -101,7 +101,7 @@ export function transitionOf(options: TransitionOptions): Animated.CompositeAnim
         }),
       ]);
 
-    case "slide":
+    case 'slide':
       opacity.setValue(1);
 
       return Animated.parallel([
