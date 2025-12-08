@@ -54,6 +54,7 @@
     "react": "19.1.0",
     "react-is": "19.1.0",
     "react-native": "0.80.0",
+    "react-native-gesture-handler": "~2.24.0",
     "react-native-svg": "^15.12.0",
     "react-native-testing-mocks": "^1.7.0",
     "react-test-renderer": "19.1.0",
@@ -70,6 +71,7 @@
     "react": ">=16.8.0",
     "react-dom": ">=16.8.0",
     "react-native": ">=0.50.0",
+    "react-native-gesture-handler": ">=2.0.0",
     "react-native-svg": ">=12.1.0"
   },
   "peerDependenciesMeta": {

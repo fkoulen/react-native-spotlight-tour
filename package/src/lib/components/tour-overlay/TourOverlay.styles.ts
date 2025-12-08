@@ -19,6 +19,13 @@ export const DEFAULT_ARROW: Required<ArrowOptions> = {
 };
 
 export const Css = StyleSheet.create({
+  absoluteFill: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
   overlayView: {
     height: vh(100),
     width: vw(100),

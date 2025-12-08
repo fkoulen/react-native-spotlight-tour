@@ -20,7 +20,7 @@ import {
   useMemo,
   useRef,
 } from 'react';
-import { Animated, type ColorValue, type LayoutRectangle, Modal, Platform, View } from 'react-native';
+import { Animated, type ColorValue, type LayoutRectangle, Platform, View } from 'react-native';
 import { Defs, Mask, Rect, Svg } from 'react-native-svg';
 
 import { vh, vw } from '../../../helpers/responsive';
@@ -41,6 +41,7 @@ import { RectShape } from './shapes/RectShape.component';
 
 import type { Optional, ToOptional } from '../../../helpers/common';
 import type { ShapeProps } from '../../../helpers/shape';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 export interface TourOverlayRef {
   hideTooltip: () => Promise<Animated.EndResult>;
@@ -144,6 +145,14 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
     }
   }, [tourStep, onBackdropPress, current, goTo, next, previous, start, stop, pause, resume]);
 
+  const handleSpotPress = useCallback((): void => {
+    const handler = tourStep.onSpotPress;
+
+    if (handler !== undefined && current !== undefined) {
+      return handler({ current, goTo, next, pause, previous, resume, start, status: 'running', stop });
+    }
+  }, [tourStep, current, goTo, next, previous, start, stop, pause, resume]);
+
   useEffect(() => {
     const { height, width } = spot;
 
@@ -175,81 +184,103 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
     },
   }), [current, useNativeDriver]);
 
+  if (current == undefined) {
+    return null;
+  }
+
+  const paddedTop = spot.y - shapeOptions.padding;
+  const paddedBottom = spot.y + spot.height + shapeOptions.padding;
+  const paddedLeft = spot.x - shapeOptions.padding;
+  const paddedRight = spot.x + spot.width + shapeOptions.padding;
+
+  const isInsideHole = (x: number, y: number) =>
+    x >= paddedLeft &&
+    x <= paddedRight &&
+    y >= paddedTop &&
+    y <= paddedBottom;
+
+  const gesture = Gesture.Tap().runOnJS(true).onEnd((event) => {
+    if (isInsideHole(event.x, event.y)) {
+      handleSpotPress();
+    } else {
+      handleBackdropPress();
+    }
+  });
+
   return (
-    <Modal
-      animationType="fade"
-      presentationStyle="overFullScreen"
-      supportedOrientations={['portrait', 'landscape', 'landscape-left', 'landscape-right', 'portrait-upside-down']}
-      transparent={true}
-      visible={current !== undefined}
+    <View
+      style={Css.absoluteFill}
+      pointerEvents={'box-none'}
     >
-      <View testID="Overlay View" style={Css.overlayView}>
-        <Svg
-          testID="Spot Svg"
-          height={vh(100)}
-          width={vw(100)}
-          viewBox={`0 0 ${vw(100)} ${vh(100)}`}
-          onPress={handleBackdropPress}
-          shouldRasterizeIOS={true}
-          renderToHardwareTextureAndroid={true}
-        >
-          <Defs>
-            <Mask id="mask" x={0} y={0} height="100%" width="100%">
-              <Rect height={vh(100)} width={vw(100)} fill="#fff" />
-              <ShapeMask
-                spot={spot}
-                setReference={refs.setReference}
-                motion={stepMotion}
-                padding={shapeOptions.padding}
-                useNativeDriver={useNativeDriver}
-              />
-            </Mask>
-          </Defs>
-          <Rect
+      <View testID="Overlay View" style={Css.absoluteFill} pointerEvents={'auto'}>
+        <GestureDetector gesture={gesture}>
+          <Svg
+            testID="Spot Svg"
             height={vh(100)}
             width={vw(100)}
-            fill={color}
-            mask="url(#mask)"
-            opacity={backdropOpacity}
-          />
-        </Svg>
-
-        {current !== undefined && (
-          <Animated.View
-            ref={refs.setFloating}
-            testID="Tooltip View"
-            style={{ ...floatingStyles, opacity: tooltipOpacity.current }}
+            viewBox={`0 0 ${vw(100)} ${vh(100)}`}
+            shouldRasterizeIOS={true}
+            renderToHardwareTextureAndroid={true}
           >
-            <tourStep.render
-              current={current}
-              isFirst={current === 0}
-              isLast={current === steps.length - 1}
-              next={next}
-              previous={previous}
-              stop={stop}
-              pause={pause}
-              resume={resume}
-              goTo={goTo}
+            <Defs>
+              <Mask id="mask" x={0} y={0} height="100%" width="100%">
+                <Rect height={vh(100)} width={vw(100)} fill="#fff" />
+                <ShapeMask
+                  spot={spot}
+                  setReference={refs.setReference}
+                  motion={stepMotion}
+                  padding={shapeOptions.padding}
+                  useNativeDriver={useNativeDriver}
+                />
+              </Mask>
+            </Defs>
+            <Rect
+              height={vh(100)}
+              width={vw(100)}
+              fill={color}
+              mask="url(#mask)"
+              opacity={backdropOpacity}
             />
-            {floating.arrow !== false && (
-              <View
-                style={[
-                  Css.tooltipArrow,
-                  arrowCss({
-                    arrow: typeof floating.arrow !== 'boolean'
-                      ? floating.arrow
-                      : undefined,
-                    data: middlewareData.arrow,
-                    placement,
-                  }),
-                ]}
-                ref={arrowRef}
-              />
-            )}
-          </Animated.View>
-        )}
+          </Svg>
+        </GestureDetector>
       </View>
-    </Modal>
+
+      <View style={Css.absoluteFill} pointerEvents={'box-none'}>
+        <Animated.View
+          ref={refs.setFloating}
+          testID="Tooltip View"
+          style={{ ...floatingStyles, opacity: tooltipOpacity.current }}
+          pointerEvents={'box-none'}
+        >
+          <tourStep.render
+            current={current}
+            isFirst={current === 0}
+            isLast={current === steps.length - 1}
+            next={next}
+            previous={previous}
+            stop={stop}
+            pause={pause}
+            resume={resume}
+            goTo={goTo}
+          />
+          {floating.arrow !== false && (
+            <View
+              style={[
+                Css.tooltipArrow,
+                arrowCss({
+                  arrow: typeof floating.arrow !== 'boolean'
+                    ? floating.arrow
+                    : undefined,
+                  data: middlewareData.arrow,
+                  placement,
+                }),
+              ]}
+              ref={arrowRef}
+            />
+          )}
+        </Animated.View>
+      </View>
+    </View>
   );
 });
 

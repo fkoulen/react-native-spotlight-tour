@@ -209,6 +209,10 @@ export interface TourStep extends TooltipProps {
    */
   onBackdropPress?: BackdropPressBehavior;
   /**
+   * Callback function called when the user presses the spotlight.
+   */
+  onSpotPress?: ((options: SpotlightTour) => void);
+  /**
    * A function or React function component to render the tooltip of the step.
    * It receives the {@link RenderProps} so you can access the context of the
    * tour within the tooltip.
