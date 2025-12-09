@@ -209,7 +209,18 @@ export interface TourStep extends TooltipProps {
    */
   onBackdropPress?: BackdropPressBehavior;
   /**
+   * Specifies if the spotlight should be interactive or not. If `true`, the
+   * clicks made in the highlighted area will be passed down to the components
+   * under it. If `false`, the clicks will be ignored.
+   *
+   * If enabled, the `onSpotPress` callback will not be called.
+   *
+   * @default false
+   */
+  interactiveSpot?: boolean;
+  /**
    * Callback function called when the user presses the spotlight.
+   * Only called if `interactiveSpot` is `false`.
    */
   onSpotPress?: ((options: SpotlightTour) => void);
   /**

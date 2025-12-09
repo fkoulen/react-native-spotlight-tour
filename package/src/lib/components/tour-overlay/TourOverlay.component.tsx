@@ -20,7 +20,7 @@ import {
   useMemo,
   useRef,
 } from 'react';
-import { Animated, type ColorValue, type LayoutRectangle, Platform, View } from 'react-native';
+import { Animated, type ColorValue, type LayoutRectangle, Platform, Pressable, View } from 'react-native';
 import { Defs, Mask, Rect, Svg } from 'react-native-svg';
 
 import { vh, vw } from '../../../helpers/responsive';
@@ -212,7 +212,7 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
       style={Css.absoluteFill}
       pointerEvents={'box-none'}
     >
-      <View testID="Overlay View" style={Css.absoluteFill} pointerEvents={'auto'}>
+      <View testID="Overlay View" style={Css.absoluteFill} pointerEvents={tourStep.interactiveSpot ? 'none' : 'auto'}>
         <GestureDetector gesture={gesture}>
           <Svg
             testID="Spot Svg"
@@ -246,6 +246,59 @@ export const TourOverlay = forwardRef<TourOverlayRef, TourOverlayProps>((props, 
       </View>
 
       <View style={Css.absoluteFill} pointerEvents={'box-none'}>
+        {tourStep.interactiveSpot && (
+          // Add buttons that cover the area of a backdrop and handle the backdrop press
+          <>
+            <Pressable
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                right: 0,
+                height: Math.max(paddedTop, 0),
+              }}
+              pointerEvents={'box-only'}
+              onPress={handleBackdropPress}
+            />
+
+            <Pressable
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: paddedBottom,
+                right: 0,
+                bottom: 0,
+              }}
+              pointerEvents={'box-only'}
+              onPress={handleBackdropPress}
+            />
+
+            <Pressable
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: paddedTop,
+                width: Math.max(paddedLeft, 0),
+                height: paddedBottom - paddedTop,
+              }}
+              pointerEvents={'box-only'}
+              onPress={handleBackdropPress}
+            />
+
+            <Pressable
+              style={{
+                position: 'absolute',
+                left: paddedRight,
+                top: paddedTop,
+                right: 0,
+                height: paddedBottom - paddedTop,
+              }}
+              pointerEvents={'box-only'}
+              onPress={handleBackdropPress}
+            />
+          </>
+        )}
+
         <Animated.View
           ref={refs.setFloating}
           testID="Tooltip View"
