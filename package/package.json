@@ -19,8 +19,8 @@
     "tour",
     "user-guide"
   ],
-  "main": "./dist/main.js",
-  "types": "./dist/main.d.ts",
+  "types": "./src/main.ts",
+  "main": "./src/main.ts",
   "react-native": "./src/main.ts",
   "files": [
     "dist/",
